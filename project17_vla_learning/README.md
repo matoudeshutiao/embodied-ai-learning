@@ -90,6 +90,10 @@ python jacobian_2link.py
 
 ![Jacobian 双连杆](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@main/project17_vla_learning/assets/jacobian_2link.png)
 
+手写笔记：
+
+![FK 与 Jacobian 手写笔记](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@main/learning_journal/2026-11-29-day39/assets/fk_jacobian_note.jpg)
+
 更多问题见 [脚本 README](scripts/fk_jacobian/README.md)。
 
 ## 边界

@@ -6,6 +6,10 @@
 - 用二维双连杆做两个小实验，不接 ROS2 / Gazebo。
 - 先手算，再看代码结果。
 
+## 手写笔记
+
+![FK 与 Jacobian 手写笔记](assets/fk_jacobian_note.jpg)
+
 ## 文件
 
 ```text
