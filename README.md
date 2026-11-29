@@ -371,6 +371,7 @@ python 抓娃娃机.py    # 彩蛋
 | Day&nbsp;34 | 2026.11.24 | ROS2 周 Day 26：手眼标定冻结、腕部方块检测 2.90 mm、PBVS 5/5 闭环 2.41 mm；腕部视觉抓放 5/5，放置 1.0 mm；[B 站 demo](https://www.bilibili.com/video/BV1Qgyfz1EJd/) |
 | Day&nbsp;35 | 2026.11.25 | ROS2 周 Day 27：腕部视觉抓放扩大范围 20/20，approach 1.99 mm，place 1.1 mm；0.20 m 低质量 3 次由 0.30 m 目标兜底 |
 | Day&nbsp;36–43 | 2026.11.26–12.03 | VLA 学习周（进行中）：video action model 入门，LingBot-VA / mimic-video pipeline，toy IDM |
+| Day&nbsp;39 | 2026.11.29 | FK / Jacobian 双连杆实验：手算 FK、有限差分验证 J、奇异位形对比 |
 
 ### 2026.10.21 ｜ 第 1 天 · 跑通 Panda 仿真与抓取
 
@@ -5147,6 +5148,45 @@ trial 1、3、4 的 0.20 m 检测 `cube_z ≈ 0.338`，
 - [raw.md](learning_journal/2026-11-25-day35/raw.md)
 - [notes.md](learning_journal/2026-11-25-day35/notes.md)
 - [reflection.md](learning_journal/2026-11-25-day35/reflection.md)（待用户填写）
+
+---
+
+### 2026.11.29 ｜ 第 39 天 · FK 与 Jacobian 双连杆实验
+
+用一个二维双连杆拆开两个概念：
+
+```text
+FK：q → 末端位置
+J ：qdot → 末端速度
+```
+
+脚本：
+
+```text
+project17_vla_learning/scripts/fk_jacobian/
+```
+
+运行：
+
+```bash
+cd project17_vla_learning/scripts/fk_jacobian
+python fk_2link.py
+python jacobian_2link.py
+```
+
+关键结果：
+
+```text
+解析 J 与数值 J 最大误差约 1.9e-11
+近伸直 5°：同样末端速度需要 |qdot| ≈ 8.53
+完全伸直 0°：x 方向不可达，残差 0.1 m/s
+```
+
+![FK 双连杆](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@main/project17_vla_learning/assets/fk_2link.png)
+
+![Jacobian 双连杆](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@main/project17_vla_learning/assets/jacobian_2link.png)
+
+- [Day 39 raw](learning_journal/2026-11-29-day39/raw.md)
 
 ---
 

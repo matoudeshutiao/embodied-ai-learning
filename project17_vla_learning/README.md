@@ -37,6 +37,8 @@ project17_vla_learning/
 ├── PLAN.md         # 近一个月计划
 ├── notes/          # 每周笔记、问题、pipeline 图
 ├── references/     # 论文和官方仓库入口
+├── scripts/        # 不依赖 ROS2 的小实验
+│   └── fk_jacobian/
 ├── toy_idm/        # CPU/GPU 小实验
 └── assets/         # 截图、图、视频封面
 ```
@@ -57,6 +59,38 @@ project17_vla_learning/
 
 - [LingBot-VA](references/01_lingbot_va.md)
 - [mimic-video](references/02_mimic_video.md)
+
+## Day 39：FK 与 Jacobian 双连杆实验
+
+脚本：
+
+```text
+project17_vla_learning/scripts/fk_jacobian/
+```
+
+运行：
+
+```bash
+cd project17_vla_learning/scripts/fk_jacobian
+python fk_2link.py
+python jacobian_2link.py
+```
+
+实验结果：
+
+```text
+解析 J 和数值 J 最大误差约 1.9e-11
+近伸直 5°：同样末端速度需要 |qdot| ≈ 8.53
+完全伸直 0°：x 方向不可达，残差 0.1 m/s
+```
+
+图：
+
+![FK 双连杆](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@main/project17_vla_learning/assets/fk_2link.png)
+
+![Jacobian 双连杆](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@main/project17_vla_learning/assets/jacobian_2link.png)
+
+更多问题见 [脚本 README](scripts/fk_jacobian/README.md)。
 
 ## 边界
 
