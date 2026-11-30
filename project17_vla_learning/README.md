@@ -72,6 +72,13 @@ P4 RL / Sim-to-Real / C++ / Docker：只列问题
 
 详细日计划和实验安排见 [PLAN_3_4_DAYS.md](PLAN_3_4_DAYS.md)。
 
+进度：
+
+```text
+Day 1  IK + 空间变换链：2026-11-30 已完成
+Day 2-4：待做
+```
+
 ## 两个核心参考
 
 - [LingBot-VA](references/01_lingbot_va.md)
@@ -112,6 +119,62 @@ python jacobian_2link.py
 ![FK 与 Jacobian 手写笔记](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@main/learning_journal/2026-11-29-day39/assets/fk_jacobian_note.jpg)
 
 更多问题见 [脚本 README](scripts/fk_jacobian/README.md)。
+
+## Day 40：IK 与空间变换链实验
+
+脚本：
+
+```text
+project17_vla_learning/scripts/ik_transforms/
+├── two_link_ik.py
+├── transform_chain.py
+└── README.md
+```
+
+运行：
+
+```bash
+python E:/Desktop/abandon/project17_vla_learning/scripts/ik_transforms/two_link_ik.py
+```
+
+```bash
+python E:/Desktop/abandon/project17_vla_learning/scripts/ik_transforms/transform_chain.py
+```
+
+逐行打印迭代过程：
+
+```bash
+python E:/Desktop/abandon/project17_vla_learning/scripts/ik_transforms/two_link_ik.py --trace 10
+```
+
+实验结果：
+
+```text
+解析 IK：A、B 各两组解，C 不可达（cos q2 = 1.7222）
+数值 IK：4 个种子落进两个收敛域，迭代 10/17/27/28 次
+不可达：跑满 500 次，停在 (0.6, 0)，残差 0.1011 m
+变换链：组合乘法和逐级变换差 0，距离不变量 0.3008 m
+        顺序写反差 0.6746 m
+```
+
+图：
+
+![解析 IK 多解](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@main/project17_vla_learning/assets/ik_workspace.png)
+
+![数值 IK 关节空间](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@main/project17_vla_learning/assets/ik_numeric_joint.png)
+
+![变换链](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@main/project17_vla_learning/assets/ik_transform_chain.png)
+
+手写笔记：
+
+![IK 与变换链手写笔记](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@main/learning_journal/2026-11-30-day40/assets/note2.jpg)
+
+笔记与记录：
+
+- [notes/03_ik_transforms.md](notes/03_ik_transforms.md)
+- [Day 40 raw](../../learning_journal/2026-11-30-day40/raw.md)
+
+更多问题见 [脚本 README](scripts/ik_transforms/README.md)。
 
 ## 边界
 

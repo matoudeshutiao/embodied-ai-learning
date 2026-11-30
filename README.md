@@ -372,7 +372,8 @@ python 抓娃娃机.py    # 彩蛋
 | Day&nbsp;35 | 2026.11.25 | ROS2 周 Day 27：腕部视觉抓放扩大范围 20/20，approach 1.99 mm，place 1.1 mm；0.20 m 低质量 3 次由 0.30 m 目标兜底 |
 | Day&nbsp;36–43 | 2026.11.26–12.03 | VLA 学习周（进行中）：video action model 入门，LingBot-VA / mimic-video pipeline，toy IDM |
 | Day&nbsp;39 | 2026.11.29 | FK / Jacobian 双连杆实验：手算 FK、有限差分验证 J、奇异位形对比 |
-| Day&nbsp;40–43 | 2026.11.30–12.03 | 机器人学基础补强计划：IK / 空间变换、静力学、动力学、轨迹与运动规划（FK/J 已在 Day39 学过） |
+| Day&nbsp;40 | 2026.11.30 | 机器人学基础 Day 1：IK 与空间变换链；解析/数值 IK、多种子收敛域、不可达目标、4×4 变换链与迭代 trace |
+| Day&nbsp;41–43 | 2026.12.01–12.03 | 机器人学基础补强：静力学、动力学、轨迹与运动规划（进行中） |
 
 ### 2026.10.21 ｜ 第 1 天 · 跑通 Panda 仿真与抓取
 
@@ -5192,6 +5193,50 @@ python jacobian_2link.py
 ![FK 与 Jacobian 手写笔记](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@main/learning_journal/2026-11-29-day39/assets/fk_jacobian_note.jpg)
 
 - [Day 39 raw](learning_journal/2026-11-29-day39/raw.md)
+
+---
+
+### 2026.11.30 ｜ 第 40 天 · IK 与空间变换链
+
+**今天完成**
+
+- 解析 IK：二维双连杆给末端 (x, y)，反解 q1、q2；A、B 各两组解，C 不可达。
+- 数值 IK：同一目标 A 用 4 个不同种子，落进两个收敛域；打印前 10 次迭代的 q、Δq 和误差。
+- 不可达目标：数值 IK 不报错，停在最大可达边界，残差 0.1011 m。
+- 4×4 齐次变换链：组合乘法与逐级变换结果一致；用距离不变量和“顺序写反”做验算。
+
+关键结果：
+
+```text
+A=(0.4,0.2)：(-15.25°, +83.62°) / (+68.38°, -83.62°)
+B=(0.55,0)：(-23.56°, +47.11°) / (+23.56°, -47.11°)
+C=(0.7,0) ：cos q2 = 1.7222，无解
+
+数值 IK 种子：
+(10,10)   → 解 #1，10 次迭代
+(90,10)   → 解 #1，17 次迭代（离解 #2 更近，却收敛到 #1）
+(-90,-10) → 解 #2，27 次迭代
+(170,-20) → 解 #2，28 次迭代
+
+不可达：500 次迭代，残差 0.1011 m，末端停在 (0.6, 0)
+变换链：组合 vs 逐级差 0；距离不变量 0.3008 m；顺序写反差 0.6746 m
+```
+
+图：
+
+![解析 IK 多解](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@main/project17_vla_learning/assets/ik_workspace.png)
+
+![数值 IK 关节空间](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@main/project17_vla_learning/assets/ik_numeric_joint.png)
+
+![变换链](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@main/project17_vla_learning/assets/ik_transform_chain.png)
+
+手写笔记：
+
+![IK 与空间变换链手写笔记](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@main/learning_journal/2026-11-30-day40/assets/note2.jpg)
+
+- [Day 40 raw](learning_journal/2026-11-30-day40/raw.md)
+- [notes/03_ik_transforms.md](project17_vla_learning/notes/03_ik_transforms.md)
+- [脚本与运行说明](project17_vla_learning/scripts/ik_transforms/README.md)
 
 ---
 
