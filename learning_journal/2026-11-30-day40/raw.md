@@ -9,7 +9,9 @@
 
 ## 手写笔记
 
-![IK 手写笔记](assets/note2.jpg)
+![IK 手写笔记](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@92feb04/learning_journal/2026-11-30-day40/assets/note2_web.jpg)
+
+原图：`assets/note2.jpg`（5.7 MB，未压缩）。
 
 ## 文件
 
@@ -50,7 +52,7 @@ C 的 cos(q2) = 1.7222 > 1，无实数解
 多解来自三角形的两种翻面，不是算法问题
 ```
 
-![解析 IK 多解](assets/ik_workspace.png)
+![解析 IK 多解](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@92feb04/learning_journal/2026-11-30-day40/assets/ik_workspace.png)
 
 ## 实验二：数值 IK 多种子
 
@@ -71,11 +73,11 @@ seed (90, 10) 离解 #2 的 q1 更近，却收敛到解 #1
 说明决定终点的是迭代路径，不是直线距离
 ```
 
-![数值 IK 末端路径](assets/ik_numeric.png)
+![数值 IK 末端路径](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@92feb04/learning_journal/2026-11-30-day40/assets/ik_numeric.png)
 
 关节空间的同一组数据（横纵坐标就是 q1/q2）：
 
-![数值 IK 关节空间](assets/ik_numeric_joint.png)
+![数值 IK 关节空间](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@92feb04/learning_journal/2026-11-30-day40/assets/ik_numeric_joint.png)
 
 ### 迭代 trace：seed (10, 10)
 
@@ -158,7 +160,7 @@ wrong order (T_link8_cam @ T_base_link8) ->
 顺序：T_base_link8 @ T_link8_cam 和反着乘，差 0.6746 m
 ```
 
-![变换链](assets/ik_transform_chain.png)
+![变换链](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@92feb04/learning_journal/2026-11-30-day40/assets/ik_transform_chain.png)
 
 ## 三个验收问题
 

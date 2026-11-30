@@ -159,15 +159,15 @@ python E:/Desktop/abandon/project17_vla_learning/scripts/ik_transforms/two_link_
 
 图：
 
-![解析 IK 多解](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@main/project17_vla_learning/assets/ik_workspace.png)
+![解析 IK 多解](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@06e6e69/project17_vla_learning/assets/ik_workspace.png)
 
-![数值 IK 关节空间](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@main/project17_vla_learning/assets/ik_numeric_joint.png)
+![数值 IK 关节空间](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@06e6e69/project17_vla_learning/assets/ik_numeric_joint.png)
 
-![变换链](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@main/project17_vla_learning/assets/ik_transform_chain.png)
+![变换链](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@06e6e69/project17_vla_learning/assets/ik_transform_chain.png)
 
 手写笔记：
 
-![IK 与变换链手写笔记](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@main/learning_journal/2026-11-30-day40/assets/note2.jpg)
+![IK 与变换链手写笔记](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@92feb04/learning_journal/2026-11-30-day40/assets/note2_web.jpg)
 
 笔记与记录：
 
