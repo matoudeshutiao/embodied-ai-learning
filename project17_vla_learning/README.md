@@ -34,8 +34,9 @@
 ```text
 project17_vla_learning/
 ├── README.md
-├── PLAN.md         # 近一个月计划
-├── notes/          # 每周笔记、问题、pipeline 图
+├── PLAN.md             # 近一个月计划
+├── PLAN_3_4_DAYS.md    # 3–4 天机器人学补强计划
+├── notes/              # 每周笔记、问题、pipeline 图
 ├── references/     # 论文和官方仓库入口
 ├── scripts/        # 不依赖 ROS2 的小实验
 │   └── fk_jacobian/
@@ -54,6 +55,20 @@ project17_vla_learning/
 | 第 3 周 | 12.09–12.15 | 3–4 h | `notes/03_code_reading.md` |
 | 第 4 周 | 12.16–12.22 | 4–6 h | `toy_idm/` 代码与结果 |
 | 第 5 周 | 12.23–12.31 | 2–4 h | README、5 分钟讲解、差距分析 |
+
+## 3–4 天机器人学补强计划
+
+对着陈立鹏老师课题组的要求，优先补：
+
+```text
+P0 运动学：空间变换 / FK / IK / Jacobian / 静力学
+P1 动力学：刚体动力学 / 拉格朗日 / 牛顿–欧拉
+P2 轨迹与运动规划：时间参数化 / 配置空间 / A* / RRT
+P3 闭链、标定、动力学辨识：只做阅读
+P4 RL / Sim-to-Real / C++ / Docker：只列问题
+```
+
+详细日计划和实验安排见 [PLAN_3_4_DAYS.md](PLAN_3_4_DAYS.md)。
 
 ## 两个核心参考
 
