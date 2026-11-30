@@ -372,7 +372,7 @@ python 抓娃娃机.py    # 彩蛋
 | Day&nbsp;35 | 2026.11.25 | ROS2 周 Day 27：腕部视觉抓放扩大范围 20/20，approach 1.99 mm，place 1.1 mm；0.20 m 低质量 3 次由 0.30 m 目标兜底 |
 | Day&nbsp;36–43 | 2026.11.26–12.03 | VLA 学习周（进行中）：video action model 入门，LingBot-VA / mimic-video pipeline，toy IDM |
 | Day&nbsp;39 | 2026.11.29 | FK / Jacobian 双连杆实验：手算 FK、有限差分验证 J、奇异位形对比 |
-| Day&nbsp;40–43 | 2026.11.30–12.03 | 机器人学基础补强计划：空间变换 / FK / IK、Jacobian / 静力学、动力学、轨迹与运动规划 |
+| Day&nbsp;40–43 | 2026.11.30–12.03 | 机器人学基础补强计划：IK / 空间变换、静力学、动力学、轨迹与运动规划（FK/J 已在 Day39 学过） |
 
 ### 2026.10.21 ｜ 第 1 天 · 跑通 Panda 仿真与抓取
 
