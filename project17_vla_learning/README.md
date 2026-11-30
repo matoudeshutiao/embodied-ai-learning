@@ -172,7 +172,7 @@ python E:/Desktop/abandon/project17_vla_learning/scripts/ik_transforms/two_link_
 笔记与记录：
 
 - [notes/03_ik_transforms.md](notes/03_ik_transforms.md)
-- [Day 40 raw](../../learning_journal/2026-11-30-day40/raw.md)
+- [Day 40 raw](../learning_journal/2026-11-30-day40/raw.md)
 
 更多问题见 [脚本 README](scripts/ik_transforms/README.md)。
 
