@@ -5,7 +5,7 @@
 - Day 2：静力学 + 动力学基础。
 - 静力学：`τ = JᵀF`，用昨天的 J 做数值例子，理解"力 × 水平力臂"。
 - 动力学：`M(q)q̈ + C(q,q̇)q̇ + G(q) = τ + JᵀF_ext` 的结构，各项物理意义。
-- 拉格朗日推导：先搭思考框架，M / C / G 还没推完。
+- 拉格朗日完整推导：从 T、V 到 M、C、G，完整步骤整理到 notes/04。
 
 ## 手写笔记
 
@@ -94,50 +94,130 @@ M(q)：每根连杆的雅可比拼出来
   M(q) = Σ [ m_i·Jv_iᵀ·Jv_i + Jω_iᵀ·I_i·Jω_i ]
 ```
 
-## 拉格朗日推导：思考框架（还没推完）
-
-用户问题：
+## 拉格朗日完整推导
 
 > 纸上推二维双连杆的拉格朗日方程，亲手得到 M、C、G 告诉我应该往哪个方向思考
 
-给的路线：
+推导路线：先写位置，再求速度，写 T、V，最后套欧拉–拉格朗日。
+
+### 1. 位置
 
 ```text
-不要从力出发，从能量出发。
-Q1 每个质心在哪？   → FK 写位置
-Q2 每个质心多快？   → 求导，写 v²
-Q3 每个质心多高？   → 写势能 V
-Q4 套欧拉–拉格朗日 → 得到 τ
+x1 = r1·cos(q1)
+y1 = r1·sin(q1)
+
+x2 = L1·cos(q1) + r2·cos(q1+q2)
+y2 = L1·sin(q1) + r2·sin(q1+q2)
 ```
 
-两个策略：
+### 2. 速度
 
 ```text
-1. 先令 g=0，只看 T，得到 M 和 C
-   再令 q̇=0，只看 V，得到 G
-2. 用退化情形自检：
-   m2=0、q̇=0、q2=0 三种情况逐一检查
+v1² = r1²·qdot1²
+
+v2² = L1²·qdot1²
+    + r2²·(qdot1+qdot2)²
+    + 2·L1·r2·qdot1·(qdot1+qdot2)·cos(q2)
 ```
 
-常见坑：
+### 3. 动能 T 与 M
 
 ```text
-1. 第二根连杆角速度是 q̇1 + q̇2，不是 q̇2
-2. q2 是相对角，位置式写错
-3. 漏掉 I1、I2 的转动动能
-4. V 的符号搞反
-5. C 矩阵不唯一，只有 C·q̇ 唯一
-6. M 只依赖 q2，不依赖 q1
+T = ½·m1·v1² + ½·I1·qdot1²
+  + ½·m2·v2² + ½·I2·(qdot1+qdot2)²
 ```
 
-## 还没做
+整理成 `T = ½·qdotᵀ·M·qdot`，直接读系数：
 
 ```text
-1. 二维双连杆 M / C / G 的完整推导
-2. 手算任务 (45°, -45°) 的 τ，未提交
-3. PyBullet calculateInverseDynamics 对比
-4. 打印 M(q)，检查对称正定
-5. notes/04_statics_dynamics.md
+M11 = m1·r1² + I1 + m2·(L1² + r2² + 2·L1·r2·cos q2) + I2
+M12 = M21 = m2·(r2² + L1·r2·cos q2) + I2
+M22 = m2·r2² + I2
+```
+
+M 直接从 T 的二次型读出来，不需要先解欧拉–拉格朗日。
+
+### 4. 势能 V 与 G
+
+```text
+V = m1·g·r1·sin(q1)
+  + m2·g·(L1·sin(q1) + r2·sin(q1+q2))
+
+G1 = ∂V/∂q1
+   = g·[(m1·r1 + m2·L1)·cos(q1) + m2·r2·cos(q1+q2)]
+
+G2 = ∂V/∂q2
+   = g·m2·r2·cos(q1+q2)
+```
+
+### 5. 欧拉–拉格朗日与 C
+
+```text
+L = T − V
+d/dt(∂L/∂qdot_i) − ∂L/∂q_i = τ_i
+```
+
+令 `h = m2·L1·r2·sin(q2)`，则：
+
+```text
+∂M11/∂q2 = -2h
+∂M12/∂q2 = -h
+
+∂T/∂q1 = 0
+∂T/∂q2 = -h·qdot1² - h·qdot1·qdot2
+
+d/dt(∂T/∂qdot1)
+  = M11·qddot1 + M12·qddot2 - 2h·qdot1·qdot2 - h·qdot2²
+
+d/dt(∂T/∂qdot2)
+  = M12·qddot1 + M22·qddot2 - h·qdot1·qdot2
+```
+
+代入后：
+
+```text
+τ1 = M11·qddot1 + M12·qddot2
+     - h·(2·qdot1·qdot2 + qdot2²) + G1
+
+τ2 = M12·qddot1 + M22·qddot2
+     + h·qdot1² + G2
+```
+
+所以：
+
+```text
+C·qdot = [ -h·(2·qdot1·qdot2 + qdot2²) ]
+         [           h·qdot1²          ]
+```
+
+一个可用的 C 矩阵：
+
+```text
+C = [ -h·qdot2      -h·(qdot1+qdot2) ]
+    [  h·qdot1              0        ]
+```
+
+### 6. 自检
+
+```text
+m2 = 0 退化成单连杆：
+  M11 = m1·r1² + I1
+  G1  = m1·g·r1·cos(q1)
+
+qdot = 0 时 C·qdot = 0
+
+G 用雅可比核对：
+  G = -Σ J_iᵀ·(0, -m_i·g)
+```
+
+完整展开步骤：[notes/04_statics_dynamics.md](../../project17_vla_learning/notes/04_statics_dynamics.md)。
+
+## 还没做（可选补做）
+
+```text
+1. 手算任务 (45°, -45°) 的 τ，未提交
+2. PyBullet calculateInverseDynamics 对比
+3. 打印 M(q)，检查对称正定
 ```
 
 ## 用户原话
@@ -145,6 +225,8 @@ Q4 套欧拉–拉格朗日 → 得到 τ
 > 纸上推二维双连杆的拉格朗日方程，亲手得到 M、C、G 告诉我应该往哪个方向思考
 
 > 把这两张放到今天日志：“E:\Desktop\abandon\personal journal\note3.jpg” “E:\Desktop\abandon\personal journal\note4.jpg” 记得更新大表格
+
+> 拉格朗日我不推了，没时间了，你把完整过程贴上去，不需要写“拉格朗日待完成”
 
 ## 提交
 
