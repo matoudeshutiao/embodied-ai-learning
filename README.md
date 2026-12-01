@@ -373,7 +373,8 @@ python 抓娃娃机.py    # 彩蛋
 | Day&nbsp;36–43 | 2026.11.26–12.03 | VLA 学习周（进行中）：video action model 入门，LingBot-VA / mimic-video pipeline，toy IDM |
 | Day&nbsp;39 | 2026.11.29 | FK / Jacobian 双连杆实验：手算 FK、有限差分验证 J、奇异位形对比 |
 | Day&nbsp;40 | 2026.11.30 | 机器人学基础 Day 1：IK 与空间变换链；解析/数值 IK、多种子收敛域、不可达目标、4×4 变换链与迭代 trace |
-| Day&nbsp;41–43 | 2026.12.01–12.03 | 机器人学基础补强：静力学、动力学、轨迹与运动规划（进行中） |
+| Day&nbsp;41 | 2026.12.01 | 机器人学基础 Day 2：静力学 τ=JᵀF 与力臂解释；动力学 M/C/G 结构；拉格朗日推导思路 |
+| Day&nbsp;42–43 | 2026.12.02–12.03 | 拉格朗日 M/C/G 推导、PyBullet 逆动力学；轨迹与运动规划（进行中） |
 
 ### 2026.10.21 ｜ 第 1 天 · 跑通 Panda 仿真与抓取
 
@@ -5237,6 +5238,31 @@ C=(0.7,0) ：cos q2 = 1.7222，无解
 - [Day 40 raw](learning_journal/2026-11-30-day40/raw.md)
 - [notes/03_ik_transforms.md](project17_vla_learning/notes/03_ik_transforms.md)
 - [脚本与运行说明](project17_vla_learning/scripts/ik_transforms/README.md)
+
+---
+
+### 2026.12.01 ｜ 第 41 天 · 机器人学基础 Day 2：静力学与动力学框架
+
+**今天完成**
+
+- 静力学：`τ = JᵀF` 由虚功原理推得；用昨天 `q=(30°, 60°)` 的 J 算 10 N 负载，肩 2.598 N·m、肘 0。
+- 力臂解释：肩到末端的水平距离 0.2598 m，肘的水平距离为 0，所以肘力矩为零。
+- 动力学方程结构：`M(q)q̈ + C(q,q̇)q̇ + G(q) = τ + JᵀF_ext`，逐项物理意义和为零条件。
+- 现实应用：重力补偿、负载估计、碰撞检测、力矩限幅。
+- 拉格朗日推导：先搭思考框架（能量出发、分两次推、退化情形自检），M/C/G 还没推完。
+
+**下一步**
+
+- 纸上推导二维双连杆的 M、C、G
+- PyBullet `calculateInverseDynamics` 对比，检查 M(q) 对称正定
+
+图：
+
+![静力学手写笔记](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@59b1cb2/learning_journal/2026-12-01-day41/assets/note3_web.jpg)
+
+![动力学手写笔记](https://cdn.jsdelivr.net/gh/matoudeshutiao/embodied-ai-learning@59b1cb2/learning_journal/2026-12-01-day41/assets/note4_web.jpg)
+
+- [Day 41 raw](learning_journal/2026-12-01-day41/raw.md)
 
 ---
 
